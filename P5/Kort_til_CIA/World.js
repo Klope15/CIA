@@ -158,8 +158,8 @@ function tegnPunkt2() {
   if (valgt == 2) {
     tegnInfoboks(punkt2_navn, punkt2_tekst, pos.x, pos.y);
     PillowClicked(1);  
-    if (!windSound.isPlaying()) {
-      windSound.loop();
+    if (windSound.isPlaying()) {
+      windSound.stop();
     }
 
     if (busSound.isPlaying()) {
