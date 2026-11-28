@@ -34,7 +34,7 @@ let punkt1_billede;                // her gemmes billedet, når det er hentet
 let thetha = 0;                         
 
 const topic = "Bænk"; //for sending messages
-const afsenderID = "kort1";
+const afsenderID = "kort1"; //for sending messages
 
 // variables needed for object detection
 let video; 
