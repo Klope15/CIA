@@ -1,7 +1,7 @@
 #include <FastLED.h>
 
-#define NUM_LEDS 10
-#define DATA_PIN 23
+#define NUM_LEDS 10 // 10 for top, 114, for bottom
+#define DATA_PIN 23 // 23 for top, 22 for bottom
 
 CRGB leds[NUM_LEDS];
 
