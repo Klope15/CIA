@@ -28,7 +28,7 @@ const char pass[] = "FGeRiGzg";
 
   // ########### MQTT CONFIG ###########
   const String topic = "Bænk";
-  const String senderID = "ESP2"; // Husk at ændre til den ESP du bruger!
+  const String senderID = "ESP3"; // Husk at ændre til den ESP du bruger!
 
   // ____VARIABLES FROM PULTLIGHT____
 
