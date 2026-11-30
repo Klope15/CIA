@@ -11,7 +11,7 @@ let valgt = 0;   // hvilket punkt er der klikket på? 0 = ingen, 1, 2 eller 3
 // --------------------------------------------
 // MillisUpdate
 // --------------------------------------------
-const WEATHER_REFRESH_INTERVAL = 10000; // 10 sekunder
+const WEATHER_REFRESH_INTERVAL = 1800000; // every 30 minutes 
 let lastWeatherUpdate = 0;
 
 // --------------------------------------------
@@ -31,16 +31,15 @@ let punkt1_billede;                // her gemmes billedet, når det er hentet
 let thetha = 0;                         
 
 const topic = "Bænk"; //for sending messages
-const afsenderID = "Camera1";
+const afsenderID = "kort1";
 
-// variables needed for object detection
-let video; 
-let detector; 
-let detectorReady = false;
-let detections = []; 
-let itemCount=0;
-let previousCount=0;
-let itemToCount="person"; //you can change this into any of the 80 object-types
+// Which pillow has a person on it
+let esp1Active = 0;
+let esp2Active = 0;
+let esp3Active = 0;
+
+//which pillow is clicked on
+let activePillow = "none";
 
 // Henter billedet til punkt 1 (hvis du har skrevet et filnavn)
 function hentBilledePunkt1() {
@@ -56,9 +55,10 @@ function tegnPunkt1() {
   // lat/lon bliver lavet om til x og y på skærmen
   let pos = kort.latLngToContainerPoint([punkt1_lat, punkt1_lon]);
   
-  //add this when we have mqtt
-  //punkt1_storrelse = 115 + punkt1_storrelse * sin(thetha)*0.5;
-  //thetha += 0.05;
+  if (esp1Active == 1) {
+  punkt1_storrelse = 115 + punkt1_storrelse * sin(thetha)*0.5;
+  thetha += 0.05;
+  }
   
 
   if (punkt1_billede) {
@@ -75,6 +75,7 @@ function tegnPunkt1() {
   // Vis tekstboksen, hvis punkt 1 er valgt og spil lyden
   if (valgt == 1) {
     tegnInfoboks(punkt1_navn, punkt1_tekst, pos.x, pos.y);
+    PillowClicked(3);
     
     if (!windSound.isPlaying()) { // kun spil lyd knyttet til stedet
       windSound.loop();
@@ -129,6 +130,11 @@ function hentBilledePunkt2() {
 function tegnPunkt2() {
   let pos = kort.latLngToContainerPoint([punkt2_lat, punkt2_lon]);
 
+   if (esp2Active == 1) {
+  punkt2_storrelse = 115 + punkt2_storrelse * sin(thetha)*0.5;
+  thetha += 0.05;
+  }
+
   if (punkt2_billede) {
     image(punkt2_billede, pos.x, pos.y, punkt2_storrelse + 100, punkt2_storrelse);
   } else {
@@ -140,9 +146,9 @@ function tegnPunkt2() {
 
   if (valgt == 2) {
     tegnInfoboks(punkt2_navn, punkt2_tekst, pos.x, pos.y);
-
-    if (!windSound.isPlaying()) {
-      windSound.loop();
+    PillowClicked(1);  
+    if (windSound.isPlaying()) {
+      windSound.stop();
     }
 
     if (busSound.isPlaying()) {
@@ -194,6 +200,11 @@ function hentBilledePunkt3() {
 function tegnPunkt3() {
   let pos = kort.latLngToContainerPoint([punkt3_lat, punkt3_lon]);
 
+   if (esp3Active == 1) {
+  punkt3_storrelse = 115 + punkt3_storrelse * sin(thetha)*0.5;
+  thetha += 0.05;
+  }
+
   if (punkt3_billede) {
     image(punkt3_billede, pos.x, pos.y, punkt3_storrelse + 100, punkt3_storrelse);
   } else {
@@ -205,6 +216,7 @@ function tegnPunkt3() {
 
   if (valgt == 3) {
     tegnInfoboks(punkt3_navn, punkt3_tekst, pos.x, pos.y);
+    PillowClicked(2); 
 
     if (!windSound.isPlaying()) {
       windSound.loop();
@@ -245,8 +257,6 @@ function setup() {
   let canvas = createCanvas(windowWidth, windowHeight);   // lav et canvas der fylder hele skærmen
   canvas.parent("holder");   // læg canvasset oven på kortet
   imageMode(CENTER);         // billeder tegnes ud fra deres midte
-
-  cocoSetup(); 
 
 // --------------------------------------------
 // Lav kortet
@@ -290,7 +300,6 @@ function preload(){
 // --------------------------------------------
 
 function draw() {
-  cocoDraw();  //kører object detection og sender data til arduino
 
   clear();   // gør canvasset gennemsigtigt, så man kan se kortet
   
@@ -356,4 +365,9 @@ function mousePressed() {
 fullscreen(true);
 }
 
-//hej
+function PillowClicked(valgtpude){
+ if(activePillow != valgtpude) {
+  activePillow = valgtpude;
+  sender(activePillow);
+ }
+}

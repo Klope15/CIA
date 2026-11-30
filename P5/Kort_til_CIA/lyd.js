@@ -14,11 +14,7 @@ var busSound;
 var shoppingSound;
 var amp;
 
-function preload(){
-  windSound = loadSound("Sounds/Wind.wav");
-  busSound = loadSound("Sounds/Bus.wav");
-  shoppingSound = loadSound("Sounds/Shopping.wav");
-}
+// preload() med lydene ligger i World.js
 
 function loadWeatherData() {
 
