@@ -12,6 +12,8 @@ let loaded = false;
 var windSound;
 var busSound;
 var shoppingSound;
+var grønningenSound;
+var peopleWalkingSound;
 var amp;
 
 // preload() med lydene ligger i World.js
@@ -54,10 +56,16 @@ function loadWeatherData() {
 }
 
 
-function setAmplitude(){
+function setAmplitudeWind(){
   if (!loaded || !weatherData[valgt-1]) return; // Ensure weather data is loaded before proceeding
   let x = map(weatherData[valgt-1].wind,0,10,0,1);
   x = constrain(x,0,1);
   windSound.amp(x);
+}
+
+function setAmplitudePeople(peopleCount){
+  let x = map(peopleCount, 0, 5, 0, 1);
+  x = constrain(x, 0, 1);
+  peopleWalkingSound.amp(x);
 }
 

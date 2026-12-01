@@ -7,6 +7,10 @@
 
 let kort;        // selve kortet
 let valgt = 0;   // hvilket punkt er der klikket på? 0 = ingen, 1, 2 eller 3
+let peoplecount1 = 0; // number of people around pillows
+let peoplecount2 = 0;
+let peoplecount3 = 0;
+
 
 // --------------------------------------------
 // MillisUpdate
@@ -28,13 +32,15 @@ let punkt1_storrelse = 150;         // størrelse i pixels
 let punkt1_billedfil = "Images/Grønningen.png";         // fx "ikon1.png". Tom = brug cirkel
 
 let punkt1_billede;                // her gemmes billedet, når det er hentet
-let thetha = 0;                         
+let theta1 = 0;    
+let theta2 = 0;
+let theta3 = 0;                     
 
 const topic = "Bænk"; //for sending messages
 const afsenderID = "kort1";
 
 // Which pillow has a person on it
-let esp1Active = 0;
+let esp1Active = 1;
 let esp2Active = 0;
 let esp3Active = 0;
 
@@ -55,9 +61,12 @@ function tegnPunkt1() {
   // lat/lon bliver lavet om til x og y på skærmen
   let pos = kort.latLngToContainerPoint([punkt1_lat, punkt1_lon]);
   
-  if (esp1Active == 1) {
-  punkt1_storrelse = 115 + punkt1_storrelse * sin(thetha)*0.5;
-  thetha += 0.05;
+  if (esp1Active > 0) {
+  punkt1_storrelse = 115 + punkt1_storrelse * sin(theta1)*0.5;
+  theta1 += 0.05;
+  } else {
+  punkt1_storrelse = 150;
+  theta1 = 0;
   }
   
 
@@ -76,6 +85,8 @@ function tegnPunkt1() {
   if (valgt == 1) {
     tegnInfoboks(punkt1_navn, punkt1_tekst, pos.x, pos.y);
     PillowClicked(3);
+
+    setAmplitudePeople(peoplecount3);
     
     if (!windSound.isPlaying()) { // kun spil lyd knyttet til stedet
       windSound.loop();
@@ -87,6 +98,9 @@ function tegnPunkt1() {
 
     if (shoppingSound.isPlaying()) {
       shoppingSound.stop();
+    }
+    if (!grønningenSound.isPlaying()) {
+      grønningenSound.loop();
     }
   }
 }
@@ -130,9 +144,13 @@ function hentBilledePunkt2() {
 function tegnPunkt2() {
   let pos = kort.latLngToContainerPoint([punkt2_lat, punkt2_lon]);
 
-   if (esp2Active == 1) {
-  punkt2_storrelse = 115 + punkt2_storrelse * sin(thetha)*0.5;
-  thetha += 0.05;
+   if (esp2Active > 0) {
+  punkt2_storrelse = 115 + punkt2_storrelse * sin(theta2)*0.5;
+  theta2 += 0.05;
+  } else {
+  punkt2_storrelse = 150;
+  theta2 = 0;
+
   }
 
   if (punkt2_billede) {
@@ -147,6 +165,9 @@ function tegnPunkt2() {
   if (valgt == 2) {
     tegnInfoboks(punkt2_navn, punkt2_tekst, pos.x, pos.y);
     PillowClicked(1);  
+
+    setAmplitudePeople(peoplecount1);
+   
     if (windSound.isPlaying()) {
       windSound.stop();
     }
@@ -157,8 +178,11 @@ function tegnPunkt2() {
 
   if (!shoppingSound.isPlaying()) {
     shoppingSound.loop();
-}
+} 
+  if (grønningenSound.isPlaying()) {
+    grønningenSound.stop();
   }
+}
 }
 
 // Tjekker om der blev klikket på punkt 2
@@ -200,9 +224,12 @@ function hentBilledePunkt3() {
 function tegnPunkt3() {
   let pos = kort.latLngToContainerPoint([punkt3_lat, punkt3_lon]);
 
-   if (esp3Active == 1) {
-  punkt3_storrelse = 115 + punkt3_storrelse * sin(thetha)*0.5;
-  thetha += 0.05;
+   if (esp3Active > 0) {
+  punkt3_storrelse = 115 + punkt3_storrelse * sin(theta3)*0.5;
+  theta3 += 0.05;
+  } else {
+  punkt3_storrelse = 150;
+  theta3 = 0;
   }
 
   if (punkt3_billede) {
@@ -218,6 +245,8 @@ function tegnPunkt3() {
     tegnInfoboks(punkt3_navn, punkt3_tekst, pos.x, pos.y);
     PillowClicked(2); 
 
+    setAmplitudePeople(peoplecount2); // set amplitude based on people count
+
     if (!windSound.isPlaying()) {
       windSound.loop();
     }
@@ -228,6 +257,9 @@ function tegnPunkt3() {
 
   if (shoppingSound.isPlaying()) {
     shoppingSound.stop();
+}
+  if (grønningenSound.isPlaying()) {
+    grønningenSound.stop();
 }
   }
 }
@@ -292,6 +324,8 @@ function preload(){
   windSound = loadSound("Sounds/Wind.wav");
   busSound = loadSound("Sounds/busstop.wav");
   shoppingSound = loadSound("Sounds/shopping center.wav");
+  grønningenSound = loadSound("Sounds/grønningen.wav");
+  peopleWalkingSound = loadSound("Sounds/people walking.wav");
 }
 
 
@@ -307,11 +341,26 @@ function draw() {
   tegnPunkt2();
   tegnPunkt3();
 
-  setAmplitude();
+  setAmplitudeWind();
 
   if (millis() - lastWeatherUpdate >= WEATHER_REFRESH_INTERVAL) { //vi loader vejret igen hvert 30. minut
   loadWeatherData();
   lastWeatherUpdate = millis();
+}
+
+// play the sound of people walking when a pillow is chosen
+if (valgt != 0) {
+  if (!peopleWalkingSound.isPlaying()) {
+    peopleWalkingSound.loop();
+  }
+} 
+
+if (valgt == 0) {
+  busSound.pause();
+  shoppingSound.pause();
+  grønningenSound.pause();
+  windSound.pause();
+  peopleWalkingSound.pause();
 }
 
 }
