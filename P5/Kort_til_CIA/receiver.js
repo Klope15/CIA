@@ -8,19 +8,6 @@ function modtager(topic, modtagetBesked) {
 
 
     let afsender = modtagerBuffer.from;
-    let value = modtagerBuffer.val;
-
-if (afsender == "esp1") {
-        esp1Active = value;
-    }
-
-    if (afsender == "esp2") {
-        esp2Active = value;
-    }
-
-    if (afsender == "esp3") {
-        esp3Active = value;
-    }
 
 if (afsender == "Camera1") {
     if (Number.isInteger(modtagerBuffer.val)) {

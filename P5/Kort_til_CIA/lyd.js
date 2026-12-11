@@ -16,8 +16,6 @@ var grønningenSound;
 var peopleWalkingSound;
 var amp;
 
-// preload() med lydene ligger i World.js
-
 function loadWeatherData() {
 
   // Fetch current weather for each city
@@ -55,7 +53,7 @@ function loadWeatherData() {
   }
 }
 
-
+//controls the sound off the wind
 function setAmplitudeWind(){
   if (!loaded || !weatherData[valgt-1]) return; // Ensure weather data is loaded before proceeding
   let x = map(weatherData[valgt-1].wind,0,10,0,1);
@@ -63,6 +61,7 @@ function setAmplitudeWind(){
   windSound.amp(x);
 }
 
+//controls the sound off the peoplewalking
 function setAmplitudePeople(peopleCount){
   let x = map(peopleCount, 0, 5, 0, 1);
   x = constrain(x, 0, 1);
