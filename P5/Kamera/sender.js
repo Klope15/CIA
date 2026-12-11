@@ -2,7 +2,7 @@
 
 
 function sender(x) {
-  // Tjek om x er et array (farverne) eller et tal (itemCount)
+  // check if x is an array or a single value
   if (Array.isArray(x)) {
     console.log("-> SENDER FARVE-ARRAY TIL ARDUINO:", x);
   } else {

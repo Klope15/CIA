@@ -9,8 +9,9 @@ function modtager(topic, modtagetBesked) {
 
     let afsender = modtagerBuffer.from;
 
+// if we receive a message from the cameras, we update the people count variables accordingly
 if (afsender == "Camera1") {
-    if (Number.isInteger(modtagerBuffer.val)) {
+    if (Number.isInteger(modtagerBuffer.val)) { 
         peoplecount1 = modtagerBuffer.val;
     }
 }

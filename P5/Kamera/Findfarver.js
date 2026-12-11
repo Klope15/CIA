@@ -3,22 +3,22 @@ let detectedColors = []; // array to hold the colors detected in the environment
 
 function setupComparisonPalette() {
   comparisonPalette = [
-  [ 10,  70, 255], // Klar himmel – lys blå
-  [  0,  10, 255], // Dybt hav – kraftig blå
-  [  0, 140, 170], // Fjord – turkis
-  [  0, 255,  70], // Havgrøn – frisk mint
-  [  5, 220,  10], // Græs – klar grøn
-  [  0,  90,   8], // Skov – dyb grøn
-  [255,  30,   0], // Solnedgang – orange
-  [180,  12,   2], // Teglsten – varm rødbrun
-  [255,   0,  40], // Rose – stærk pink
-  [110,  40, 255], // Lyng – blød lilla
-  [ 60,   0, 255], // Skumring – violet
-  [ 10,   0, 120], // Nattehimmel – dyb indigo
+  [ 10,  70, 255], // Clear sky – light blue
+  [  0,  10, 255], // Deep sea – dark blue
+  [  0, 140, 170], // Fjord – turquoise
+  [  0, 255,  70], // Ocean green – fresh mint
+  [  5, 220,  10], // Grass – clear green
+  [  0,  90,   8], // Forest – deep green
+  [255,  30,   0], // Sunset – orange
+  [180,  12,   2], // Bricks – warm red
+  [255,   0,  40], // Rose – strong pink
+  [110,  40, 255], // Heath – soft purple
+  [ 60,   0, 255], // Twilight – violet
+  [ 10,   0, 120], // Night sky – deep indigo
 ]
 }
 
-function colorDistance(c1, c2) { //funktion til at finde afstanden mellem to farver
+function colorDistance(c1, c2) { //function to calculate the distance between two colors in RGB space
   let rDifference = red(c1) - red(c2); 
   let gDifference = green(c1) - green(c2);
   let bDifference = blue(c1) - blue(c2);
@@ -27,43 +27,45 @@ function colorDistance(c1, c2) { //funktion til at finde afstanden mellem to far
 }
 
 function findEnvironmentColors() {
- //tjekker om vi allerede har fundet 18 farver, hvis ja, så gør vi ikke mere
+ //if we have already found 18 colors stop
   if (detectedColors.length === maxEnvironmentColors) {
     return; 
   }
 
-  // lader videoen loade og giver den 10 sekunder til at starte op, før vi begynder at finde farver
+  // let's wait for 10 seconds before starting to find colors, to give the camera time to adjust to the environment
   if (millis() < 10000) {
     return; 
   }
-  detectedColors = []; // Nulstil arrayet
+  detectedColors = []; //clear the array
 
-  //Kør 12 gange for at få 12 tilfældige punkter
-  for (let i = 0; i < maxEnvironmentColors ; i++) { //køre igennem 12 gange, så vi får 12 forskellige punkter at tage farver fra
+  //loop 18 times to find 18 colors
+  for (let i = 0; i < maxEnvironmentColors ; i++) {
     let sampleX = floor(random(video.width)); //tager en random x-værdi
     let sampleY = floor(random(video.height)); //tager en random y-værdi
     
-    //finder farven på de valgte 12 punkter
+    //find the colors for the 18 points
     let currentPixelColor = video.get(sampleX, sampleY);
 
-    let shortestDistance = Infinity; //sætter den til uendelig stor, så vi kan finde den korteste afstand til en farve i comparisonPalette
+    let shortestDistance = Infinity; //set to infity so we can find the shortest distance to a color in comparisonPalette
     let closestPaletteIndex = 0; 
 
-    //sammenligner den fundet farve med de farver vi har i comparisonPalette, for at finde den farve der er tættest på. Gøres for alle 12 punkter, så vi får 12 farver der er tættest på de farver vi har i comparisonPalette
+  
+    // compare the colors found to each color in the comparison palette to find the closest color. 
     for (let j = 0; j < comparisonPalette.length; j++) {
-      let distanceToPaletteColor = colorDistance(currentPixelColor, comparisonPalette[j]); //bruger vores colorDistance funktion til at finde afstanden mellem den fundet farve og de farver vi har i comparisonPalette
-      if (distanceToPaletteColor < shortestDistance) { //hvis afstanden er kortere end den korteste afstand vi har fundet indtil nu, så opdaterer vi den korteste afstand og den tætteste farve
-        shortestDistance = distanceToPaletteColor; //sætter shortestDistance til den nye korteste afstand
-        closestPaletteIndex = j; //gemmer hvilken plads i comparisonPalette den tætteste farve er på, så vi  senere kan  gemme den i detectedColors 
+      let distanceToPaletteColor = colorDistance(currentPixelColor, comparisonPalette[j]); 
+      if (distanceToPaletteColor < shortestDistance) {
+        shortestDistance = distanceToPaletteColor; 
+        closestPaletteIndex = j; 
       }
     }
     
-    // tilføjer den tætteste farve i comparisonPalette til detectedColors
+    //add the closest color to the detectedColors array
     detectedColors.push(comparisonPalette[closestPaletteIndex]);
   }
 }
 
-function drawDetectedColors() { //får at vi kan se hvilke farver der er gemt, tegner vi 12 firkanter i toppen med farverne fra arrayet.
+//draw the detected colors in the top of the canvas
+function drawDetectedColors() {
   let boxWidth = width / maxEnvironmentColors; 
   for (let i = 0; i < detectedColors.length; i++) {
     fill(detectedColors[i]);

@@ -25,14 +25,14 @@ function sendEnvironmentColors() {
 }
 
 function refreshEnvironmentColors() {
-detectedColors = [];  // tømmer kun det array som finder farver ikke det som sender dem 
-findEnvironmentColors();  //Function on findfarver.js, that finds and stores the 18 colors in detectedColors array
-//drawDetectedColors();     //Function on findfarver.js, that draws the detected colors in the top 
+detectedColors = [];  //clear the color detection array, so we can find new colors
+findEnvironmentColors();  //find new colors
 
-//Først når alle 18 nye farver er klar, overskriver vi og sender dem:
+
+//only when all colors are do we overwrite the environmentColors array and send it
   if (detectedColors.length === maxEnvironmentColors) { 
-  environmentColors = [...detectedColors]; // kopiér de nye farver over i det array der sendes
- environmentColorsSent= false; // vi har ikke sendt endnu 
+  environmentColors = [...detectedColors]; 
+ environmentColorsSent= false;
 sendEnvironmentColors();  
 }
 }

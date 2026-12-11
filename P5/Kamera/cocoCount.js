@@ -1,5 +1,5 @@
 function cocoSetup() {
-  createCanvas(640, 480); // samme størrelse som videoen, så de grønne bokse passer
+  createCanvas(640, 480);
   textSize(24);
   setupComparisonPalette();
  
@@ -27,9 +27,9 @@ function cocoDraw() {
   storeEnvironmentColors(); //Function on environmentColors.js, that stores the 12 colors in environmentColors array
   sendEnvironmentColors();  //Function on environmentColors.js, that sends the 12 colors to the arduino, if they have not been sent yet
 
-  //resester farve palette hvert 3 minut 
-  if (millis() - lastColorUpdate >= COLOR_DETECT_REFRESH_INTERVAL) { //vi loader vejret igen hvert 30. minut
-  refreshEnvironmentColors(); // refesher farverne i arrayet environmentColors 
+  //reset the color detection every 5 minutes
+  if (millis() - lastColorUpdate >= COLOR_DETECT_REFRESH_INTERVAL) {
+  refreshEnvironmentColors(); // refresh the environment colors
   lastColorUpdate = millis();
   }
 
@@ -61,7 +61,6 @@ function onDetected(error, results) {
     return;
   }
   detections = results;
-  //detect(); // do detection again (er rykket her for at se om det ville gøre at den ikke køre og tjekker heletiden);
 }
 
 function detect() {
