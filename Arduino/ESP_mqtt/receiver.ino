@@ -47,7 +47,8 @@ if (afsender == "Camera1") {
   peopleCount_1 = recieverBuffer["val"];
   }
 
-  if (recieverBuffer["val"].is<JsonArray>()){
+  //save the colorarray if recieved
+  if (recieverBuffer["val"].is<JsonArray>()){ 
   JsonArray colorArray = recieverBuffer["val"];
   for(int i =0; i<18 && i<colorArray.size(); i++){
     environmentColor_1[i].r = colorArray[i][0];
@@ -67,6 +68,7 @@ if (afsender == "Camera2") {
   peopleCount_2 = recieverBuffer["val"];
   }
 
+  //save the colorarray if recieved
   if (recieverBuffer["val"].is<JsonArray>()){
   JsonArray colorArray = recieverBuffer["val"];
   for(int i =0; i<18 && i<colorArray.size(); i++){
@@ -87,6 +89,7 @@ if (afsender == "Camera3") {
   peopleCount_3 = recieverBuffer["val"];
   }
 
+  //saved the colorarray if recieved
   if (recieverBuffer["val"].is<JsonArray>()){
   JsonArray colorArray = recieverBuffer["val"];
   for(int i =0; i<18 && i<colorArray.size(); i++){

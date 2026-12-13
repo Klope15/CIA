@@ -35,12 +35,12 @@ const char pass[] = "FGeRiGzg";
   int i = 0;
   int lux; //value for light sensor
 
-  //farvekoder vi sender med mqtt
+  //relic leftover from when sended actual color values. Now they more act like on or off for the esp's
   int Red = 0;
   int Green = 0;
   int Yellow = 0;
 
-  // millis variabel
+  // millis variable
   unsigned long previousMillis = 0;
 
   // variables for blending coloring
@@ -52,25 +52,25 @@ const char pass[] = "FGeRiGzg";
   // ____VARIABLES FROM PILLOWLIGHTPATTERN____
 
   CRGB ColorPattern[pillowLightpatternLength] = {
-    CRGB(0,0, 255),  CRGB(0,0,255),   CRGB(0,0,255),   // blå
-    CRGB(0,0,255),   CRGB(0,0,255),   CRGB(0,0,255),   // blå
-    CRGB(0,255,0),   CRGB(0,255,0),   CRGB(0,255,0),   // grøn
-    CRGB(0,255,0),   CRGB(0,255,0),   CRGB(0,255,0),   // grøn
-    CRGB(255,0,0),   CRGB(255,0,0),   CRGB(255,0,0),   // rød
-    CRGB(255,0,0),   CRGB(255,0,0),   CRGB(255,0,0)    // rød
+    CRGB(0,0, 255),  CRGB(0,0,255),   CRGB(0,0,255),   // blue
+    CRGB(0,0,255),   CRGB(0,0,255),   CRGB(0,0,255),   // blue
+    CRGB(0,255,0),   CRGB(0,255,0),   CRGB(0,255,0),   // green
+    CRGB(0,255,0),   CRGB(0,255,0),   CRGB(0,255,0),   // green
+    CRGB(255,0,0),   CRGB(255,0,0),   CRGB(255,0,0),   // reed
+    CRGB(255,0,0),   CRGB(255,0,0),   CRGB(255,0,0)    // reed
   };
 
-  CRGB pillowLeds[pillowLightPatternNumLEDS]; // rgb leds for pudens lys 
+  CRGB pillowLeds[pillowLightPatternNumLEDS]; // rbg leds for the pillows light
     
-  int x = 0; // En variable til at gemme hvor meget hver pixel har flyttet sig pr loop
+  int x = 0; //Variable to save how much each pixel has moved
   int speed = 0;
   int peopleCount = 0;
-  CRGB environmentColor_1[18]; // farver for pude 1 med et møster på 18x8 farver 
-  CRGB environmentColor_2[18]; // farver for pude 2 med et møster på 18x8 farver 
-  CRGB environmentColor_3[18]; // farver for pude 3 med et møster på 18x8 farver 
-  int peopleCount_1; //variable for peoplecount kamera 1 
-  int peopleCount_2; //variable for peoplecount kamera 2
-  int peopleCount_3; //variable for peoplecount kamera 3
+  CRGB environmentColor_1[18]; // colors for the pillows with a 18x8 pattern
+  CRGB environmentColor_2[18]; 
+  CRGB environmentColor_3[18];  
+  int peopleCount_1; //variables for peoplecount from different camera's 
+  int peopleCount_2; 
+  int peopleCount_3; 
   bool colorSaved = false;
   int placering = 0;
 
@@ -88,22 +88,17 @@ const char pass[] = "FGeRiGzg";
 
   void loop() {
   client.loop();
-  pultLightloop(); //main loop for the pult 
+  pultLightloop(); //main loop for the leds on the top
   if (placering == 1){
     peopleCount = peopleCount_1;
-pillowLightPatternloop(environmentColor_1); //fields
+pillowLightPatternloop(environmentColor_1); //show color from fields if visited
   }
    else if (placering == 2){
     peopleCount = peopleCount_2;
-pillowLightPatternloop(environmentColor_2); //busstop
+pillowLightPatternloop(environmentColor_2); //shows color from buss top if visited
   }
   else if (placering == 3){
   peopleCount = peopleCount_3;
-pillowLightPatternloop(environmentColor_3); //grønningen
+pillowLightPatternloop(environmentColor_3); //show color form Grønningen if visited
   }
   FastLED.show();
-  //for(int i=0; i<environmentColor.length(); i++){
-  //Serial.println(environmentColor[i]);
-  //}
-  //Serial.println(peopleCount);
-  }
